@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ContactHub - Smart Contact Manager</title>
+    <link rel="icon" href="./img/favicon.png">
+    <!-- SweetAlert2 CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <div>
+                    <h1>📇 Contact<span>Hub</span></h1>
+                    <div class="subtitle">Smart Contact Manager</div>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-secondary" onclick="exportContacts()">📤 Export</button>
+                    <button class="btn-primary" onclick="showAddContact()">➕ Add New</button>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid" id="statsGrid">
+                <div class="stat-item">
+                    <div class="number" id="totalContacts">0</div>
+                    <div class="label">Total Contacts</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number" id="favoriteCount">0</div>
+                    <div class="label">⭐ Favorites</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number" id="emergencyCount">0</div>
+                    <div class="label">🚨 Emergency</div>
+                </div>
+            </div>
+
+            <!-- Search -->
+            <div class="search-container">
+                <input type="text" class="search-input" id="searchInput"
+                    placeholder="🔍 Search by name, phone, or email..." oninput="filterContacts()">
+            </div>
+
+            <!-- Category Tabs -->
+            <div class="category-tabs" id="categoryTabs">
+                <button class="category-tab active" data-category="all" onclick="filterByCategory('all')">
+                    All <span class="count" id="countAll">0</span>
+                </button>
+                <button class="category-tab" data-category="favorites" onclick="filterByCategory('favorites')">
+                    ⭐ Favorites <span class="count" id="countFavorites">0</span>
+                </button>
+                <button class="category-tab" data-category="emergency" onclick="filterByCategory('emergency')">
+                    🚨 Emergency <span class="count" id="countEmergency">0</span>
+                </button>
+                <button class="category-tab" data-category="family" onclick="filterByCategory('family')">
+                    👨‍👩‍👧‍👦 Family <span class="count" id="countFamily">0</span>
+                </button>
+                <button class="category-tab" data-category="friends" onclick="filterByCategory('friends')">
+                    🤝 Friends <span class="count" id="countFriends">0</span>
+                </button>
+                <button class="category-tab" data-category="work" onclick="filterByCategory('work')">
+                    💼 Work <span class="count" id="countWork">0</span>
+                </button>
+            </div>
+
+            <!-- Contacts List -->
+            <div id="contactsContainer" class="contacts-grid"></div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <!-- Favorites -->
+            <div class="sidebar-card">
+                <h3>⭐ Favorites</h3>
+                <div id="favoritesSidebar">
+                    <div class="empty-state">
+                        <span class="emoji">⭐</span>
+                        <p>No favorite contacts</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Emergency -->
+            <div class="sidebar-card">
+                <h3>🚨 Emergency</h3>
+                <div id="emergencySidebar">
+                    <div class="empty-state">
+                        <span class="emoji">🆘</span>
+                        <p>No emergency contacts</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<script src="./js/index.js"></script>
+</body>
+
+</html>
